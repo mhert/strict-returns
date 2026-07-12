@@ -1,0 +1,52 @@
+{
+    "name": "mhert/strict-returns",
+    "description": "Rust-style Result and Option types for PHP",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "result",
+        "option",
+        "either",
+        "maybe",
+        "rust",
+        "error-handling",
+        "null-safety",
+        "sum-types",
+        "static-analysis"
+    ],
+    "authors": [
+        {
+            "name": "Mathias Hertlein",
+            "email": "mathias@mh.cx"
+        }
+    ],
+    "require": {
+        "php": "^8.5"
+    },
+    "require-dev": {
+        "carthage-software/mago": "^1.43",
+        "ergebnis/composer-normalize": "^2.52",
+        "phpunit/phpunit": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "StrictReturns\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "StrictReturns\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "ergebnis/composer-normalize": true
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:coverage": "XDEBUG_MODE=coverage php -d memory_limit=-1 vendor/bin/phpunit --testsuite Unit --coverage-text --path-coverage",
+        "test:integration": "phpunit --testsuite Integration",
+        "test:unit": "phpunit --testsuite Unit"
+    }
+}

@@ -1,0 +1,12 @@
+# Composer — lock file intentionally untracked: this is a library, the lock
+# pins nothing for consumers
+/composer.lock
+/vendor
+
+# Build artifacts and temporary files
+/build/artifacts
+/build/tmp
+
+# PHPUnit
+/.phpunit.cache
+/.phpunit.result.cache

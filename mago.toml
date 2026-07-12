@@ -1,0 +1,99 @@
+#:schema vendor/carthage-software/mago/schema.json
+version = "1"
+php-version = "8.5.0"
+
+[parser]
+enable-short-tags = false
+
+[source]
+paths = ["src", "tests"]
+includes = ["vendor"]
+
+[formatter]
+preset = "psr-12"
+
+[linter]
+minimum-fail-level = "note"
+
+[linter.rules]
+# Clarity
+no-short-bool-cast = { enabled = true }
+
+# Best practices
+no-inline = { enabled = true }
+no-array-accumulation-in-loop = { enabled = true }
+no-literal-namespace-string = { enabled = true }
+no-parameter-shadowing = { enabled = true }
+no-side-effects-with-declarations = { enabled = true }
+prefer-array-spread = { enabled = true }
+prefer-explode-over-preg-split = { enabled = true }
+prefer-test-attribute = { enabled = true }
+require-namespace = { enabled = true }
+prefer-early-return = { enabled = true }
+prefer-self-return-type = { enabled = true }
+sorted-integer-keys = { enabled = true }
+
+# Consistency
+no-alternative-syntax = { enabled = true }
+string-style = { enabled = true }
+ambiguous-constant-access = { enabled = true }
+ambiguous-function-call = { enabled = true }
+method-name = { enabled = true }
+no-fully-qualified-global-class-like = { enabled = true }
+no-fully-qualified-global-constant = { enabled = true }
+no-fully-qualified-global-function = { enabled = true }
+property-name = { enabled = true }
+variable-name = { enabled = true }
+
+# Redundancy
+no-iterator-to-array-in-foreach = { enabled = true }
+no-is-null = { enabled = true }
+no-null-property-init = { enabled = true }
+no-redundant-else = { enabled = true }
+
+# Security
+prepared-sql = { enabled = true }
+validated-sanitized-input = { enabled = true }
+disallowed-type-instantiation = { enabled = true }
+nonce-verification = { enabled = true }
+
+# Correctness
+no-assign-in-argument = { enabled = true }
+no-dead-store = { enabled = true }
+no-redundant-variable = { enabled = true }
+no-unused-closure-capture = { enabled = true }
+no-unused-global = { enabled = true }
+no-unused-static = { enabled = true }
+switch-continue-to-break = { enabled = true }
+
+# Disable for tests
+excessive-parameter-list = { exclude = ["tests/"] }
+halstead = { exclude = ["tests/"] }
+kan-defect = { exclude = ["tests/"] }
+literal-named-argument = { exclude = ["tests/"] }
+no-empty-catch-clause = { exclude = ["tests/"] }
+no-insecure-comparison = { exclude = ["tests/"] }
+no-literal-password = { exclude = ["tests/"] }
+prefer-static-closure = { exclude = ["tests/"] }
+too-many-methods = { exclude = ["tests/"] }
+too-many-properties = { exclude = ["tests/"] }
+
+[guard]
+mode = "perimeter"
+
+[guard.perimeter]
+layering = [
+    "StrictReturns\\Option",
+    "StrictReturns\\Result",
+]
+
+[[guard.perimeter.rules]]
+namespace = "StrictReturns"
+permit = ["Exception", "Override"]
+
+# Tests exercise both layers plus PHPUnit, fixtures, and PHP built-ins. The perimeter
+# guards production architecture, not test code; the most-specific rule wins, so this
+# overrides the "StrictReturns" rule above for the Tests subtree only.
+[[guard.perimeter.rules]]
+namespace = "StrictReturns\\Tests"
+permit = ["@all"]
